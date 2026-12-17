@@ -1,0 +1,18 @@
+[
+  {
+    "id": "c27586d4-4722-4a30-aceb-23013b69cc4f",
+    "name": "Jay Bari",
+    "age": "21",
+    "email": "j@gmail.com",
+    "phone": "1234567898",
+    "income": "50000",
+    "employment": "Salaried",
+    "credit": "300",
+    "existingEmi": "0",
+    "loanAmount": "500000",
+    "proposedEmi": "10000",
+    "tenure": "12",
+    "history": "Poor - missed payments",
+    "createdAt": "2026-09-19T06:55:51.783Z"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "loanlens-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loan eligibility dashboard with a local JSON API",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

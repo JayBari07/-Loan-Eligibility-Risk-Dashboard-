@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanLens | Eligibility Risk Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LoanLens</span></a>
+    <p class="eyebrow">Eligibility Risk Dashboard</p>
+    <nav>
+      <button class="nav-item active" data-view="intake"><span>01</span>Applicant Intake</button>
+      <button class="nav-item" data-view="preprocess"><span>02</span>Data Preprocessing</button>
+      <button class="nav-item disabled"><span>03</span>Risk Scoring <i>soon</i></button>
+      <button class="nav-item disabled"><span>04</span>Decision Engine <i>soon</i></button>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow" id="module-label">MODULE 01</p><h1 id="page-title">Applicant intake</h1></div>
+      <div class="status"><span></span> System ready</div>
+    </header>
+
+    <section id="intake-view" class="view active">
+      <div class="intro-row">
+        <div><h2>Build a complete applicant profile.</h2><p>Capture the essential personal, financial and repayment details before loan-risk analysis.</p></div>
+        <div class="progress-card"><span>Profile completion</span><strong id="completion">0%</strong><div class="progress"><i id="progress-bar"></i></div></div>
+      </div>
+
+      <form id="loan-form" novalidate>
+        <div class="form-layout">
+          <section class="card form-section">
+            <div class="section-heading"><span class="section-number">A</span><div><h3>Personal details</h3><p>Basic applicant identification</p></div></div>
+            <div class="fields two-col">
+              <label>Full name<input name="name" type="text" placeholder="e.g. Priya Sharma" required><small></small></label>
+              <label>Age<input name="age" type="number" placeholder="21 - 70" min="21" max="70" required><small></small></label>
+              <label>Email address<input name="email" type="email" placeholder="priya@email.com" required><small></small></label>
+              <label>Phone number<input name="phone" type="tel" placeholder="10 digit number" required><small></small></label>
+            </div>
+          </section>
+
+          <section class="card form-section">
+            <div class="section-heading"><span class="section-number">B</span><div><h3>Financial profile</h3><p>Income, employment and credit health</p></div></div>
+            <div class="fields two-col">
+              <label>Monthly income (₹)<input name="income" type="number" placeholder="e.g. 65000" min="1" required><small></small></label>
+              <label>Employment status<select name="employment" required><option value="">Select status</option><option>Salaried</option><option>Self-employed</option><option>Business owner</option><option>Student</option></select><small></small></label>
+              <label>Credit score<input name="credit" type="number" placeholder="300 - 900" min="300" max="900" required><small></small></label>
+              <label>Existing monthly EMIs (₹)<input name="existingEmi" type="number" placeholder="0 if none" min="0" required><small></small></label>
+            </div>
+          </section>
+
+          <section class="card form-section full-width">
+            <div class="section-heading"><span class="section-number">C</span><div><h3>Loan request &amp; history</h3><p>Requested loan terms and repayment record</p></div></div>
+            <div class="fields four-col">
+              <label>Loan amount (₹)<input name="loanAmount" type="number" placeholder="e.g. 500000" min="10000" required><small></small></label>
+              <label>Proposed EMI (₹)<input name="proposedEmi" type="number" placeholder="e.g. 12000" min="1" required><small></small></label>
+              <label>Tenure (months)<input name="tenure" type="number" placeholder="12 - 360" min="12" max="360" required><small></small></label>
+              <label>Repayment history<select name="history" required><option value="">Select record</option><option>Excellent - no missed payments</option><option>Good - occasional delay</option><option>Poor - missed payments</option><option>No previous credit</option></select><small></small></label>
+            </div>
+          </section>
+        </div>
+        <div class="form-actions"><button type="button" class="secondary" id="clear-form">Clear form</button><button type="submit" class="primary">Validate &amp; save applicant <span>→</span></button></div>
+      </form>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <section id="preprocess-view" class="view">
+      <div class="intro-row"><div><h2>Make raw records analysis-ready.</h2><p>Review data-quality checks before records move to the risk model.</p></div><button class="primary" id="run-cleaning">Run preprocessing <span>→</span></button></div>
+      <div class="metrics">
+        <article class="metric"><span>Raw records</span><strong id="raw-count">8</strong><small>Applicant rows received</small></article>
+        <article class="metric accent"><span>Clean records</span><strong id="clean-count">—</strong><small>Ready for analysis</small></article>
+        <article class="metric warn"><span>Issues found</span><strong id="issue-count">—</strong><small>Before processing</small></article>
+      </div>
+      <div class="preprocess-grid">
+        <section class="card pipeline"><h3>Cleaning pipeline</h3><p>Every stage is traceable and repeatable.</p>
+          <div class="pipeline-step" data-step="1"><b>01</b><div><strong>Missing-value handling</strong><span>Fill absent income and credit fields using safe defaults.</span></div><em>Pending</em></div>
+          <div class="pipeline-step" data-step="2"><b>02</b><div><strong>Duplicate removal</strong><span>Keep the most complete row for each applicant.</span></div><em>Pending</em></div>
+          <div class="pipeline-step" data-step="3"><b>03</b><div><strong>Type correction</strong><span>Convert currency, numeric and text values consistently.</span></div><em>Pending</em></div>
+          <div class="pipeline-step" data-step="4"><b>04</b><div><strong>Consistency check</strong><span>Flag impossible age, income and credit-score values.</span></div><em>Pending</em></div>
+        </section>
+        <section class="card table-card"><div class="table-heading"><div><h3>Applicant data preview</h3><p id="table-caption">Raw dataset - review quality flags</p></div><span class="legend"><i></i> needs attention</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Income</th><th>Credit score</th><th>Employment</th><th>Status</th></tr></thead><tbody id="data-table"></tbody></table></div>
+        </section>
+      </div>
+      <section class="clean-summary card" id="clean-summary"><span class="check">✓</span><div><h3>Dataset is ready for analysis</h3><p>8 raw rows were standardized into <b>6 clean applicant records</b>. The dataset can now be passed to Module 3 and the risk-scoring workflow.</p></div></section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
